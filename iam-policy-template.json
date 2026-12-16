@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadWriteMediStockTables",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Scan"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:ACCOUNT_ID:table/MediStock-Users",
+        "arn:aws:dynamodb:us-east-1:ACCOUNT_ID:table/MediStock-Medicines"
+      ]
+    },
+    {
+      "Sid": "PublishMediStockAlerts",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish"
+      ],
+      "Resource": "arn:aws:sns:us-east-1:ACCOUNT_ID:MediStock-LowStock"
+    }
+  ]
+}

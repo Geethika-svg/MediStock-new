@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ page_title }}{% endblock %}
+{% block content %}<section class="panel" style="max-width:700px;margin:20px auto">
+<h1>{{ page_title }}</h1><p class="muted">Enter one medicine batch per record.</p>
+<form class="stack" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="field"><label for="name">Medicine name</label><input id="name" name="name" required maxlength="100" value="{{ medicine.name if medicine else '' }}"></div>
+<div class="field"><label for="category">Category</label><input id="category" name="category" required maxlength="60" placeholder="e.g. Tablet, Syrup" value="{{ medicine.category if medicine else '' }}"></div>
+<div class="field"><label for="batch_number">Batch number</label><input id="batch_number" name="batch_number" required maxlength="60" pattern="[A-Za-z0-9._/-]+" value="{{ medicine.batch_number if medicine else '' }}"></div>
+<div class="field"><label for="expiry_date">Expiry date</label><input id="expiry_date" name="expiry_date" type="date" required value="{{ medicine.expiry_date if medicine else '' }}"></div>
+<div class="field"><label for="quantity">Available quantity</label><input id="quantity" name="quantity" type="number" min="0" max="10000000" step="1" required value="{{ medicine.quantity if medicine else '100' }}"></div>
+<div class="field"><label for="threshold">Low-stock threshold</label><input id="threshold" name="threshold" type="number" min="0" max="10000000" step="1" required value="{{ medicine.threshold if medicine else '20' }}"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit">Save batch</button><a class="btn secondary" href="{{ url_for('dashboard') }}">Cancel</a></div>
+</form></section>{% endblock %}

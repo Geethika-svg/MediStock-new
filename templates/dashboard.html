@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}{{ 'Low stock' if view == 'low' else 'Expired batches' if view == 'expired' else 'Inventory dashboard' }}{% endblock %}
+{% block content %}
+<div class="toolbar"><div><div class="eyebrow">Stock overview</div><h1>{{ 'Low-stock batches' if view == 'low' else 'Expired batches' if view == 'expired' else 'Inventory dashboard' }}</h1><p class="muted" style="margin:6px 0 0">Review medicine batches, quantities and expiry dates.</p></div><a class="btn" href="{{ url_for('add_medicine') }}">＋ Add medicine batch</a></div>
+<div class="grid" style="margin-bottom:26px">
+ <a class="card statlink" href="{{ url_for('dashboard', view='all') }}"><div class="statlabel">All batches</div><div class="stat">{{ total_count }}</div></a>
+ <a class="card statlink" href="{{ url_for('dashboard', view='low') }}"><div class="statlabel">Low stock</div><div class="stat">{{ low_stock_count }}</div></a>
+ <a class="card statlink" href="{{ url_for('dashboard', view='expired') }}"><div class="statlabel">Expired</div><div class="stat">{{ expired_count }}</div></a>
+</div>
+<div class="toolbar">
+ <form class="search" method="get" action="{{ url_for('dashboard') }}"><input type="hidden" name="view" value="{{ view }}"><label class="sr-only" for="q">Search inventory</label><input id="q" name="q" value="{{ query }}" placeholder="Search by medicine, category or batch"><button type="submit">Search</button>{% if query %}<a class="btn soft" href="{{ url_for('dashboard', view=view) }}">Clear</a>{% endif %}</form>
+ <span class="small muted">{{ medicines|length }} result{{ '' if medicines|length == 1 else 's' }}</span>
+</div>
+{% if medicines %}
+<div class="tablewrap"><table><thead><tr><th>Medicine</th><th>Category</th><th>Batch</th><th>Expiry date</th><th>Quantity</th><th>Threshold</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>{% for m in medicines %}<tr><td><strong>{{ m.name }}</strong></td><td>{{ m.category }}</td><td>{{ m.batch_number }}</td><td>{{ m.expiry_date }}</td><td>{{ m.quantity }}</td><td>{{ m.threshold }}</td>
+<td>{% if m.expiry_date < today_iso %}<span class="pill expired">Expired</span>{% elif m.quantity <= m.threshold %}<span class="pill low">Low stock</span>{% else %}<span class="pill">In stock</span>{% endif %}</td>
+<td><div class="actions"><a href="{{ url_for('edit_medicine', medicine_id=m.medicine_id) }}">Edit</a><form method="post" action="{{ url_for('delete_medicine', medicine_id=m.medicine_id) }}" onsubmit="return confirm('Delete this medicine batch?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger" type="submit">Delete</button></form></div></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="panel empty"><div class="feature-icon" style="margin:0 auto 12px">⌕</div><h3>No batches found</h3><p class="muted">{% if query %}Try another search term.{% elif view == 'low' %}There are no low-stock batches right now.{% elif view == 'expired' %}There are no expired batches right now.{% else %}Add your first synthetic test batch to get started.{% endif %}</p>{% if view == 'all' and not query %}<a class="btn" href="{{ url_for('add_medicine') }}">Add your first batch</a>{% endif %}</div>{% endif %}
+<p class="small muted" style="margin-top:16px">Expiry and stock indicators are for inventory awareness only. Use synthetic data; do not enter patient or clinical information.</p>
+{% endblock %}

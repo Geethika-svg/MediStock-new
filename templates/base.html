@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c36">
+  <title>{% block title %}MediStock{% endblock %} | MediStock</title>
+  <style>
+    :root{--ink:#172d3b;--muted:#637787;--green:#147d72;--green-dark:#103c4b;--mint:#e1f5ef;--paper:#f3f7fb;--white:#fff;--line:#dce7ee;--amber:#a15b0b;--red:#a33336;--shadow:0 18px 50px #123c3612}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 8%,#d9f3ec 0,transparent 34%),radial-gradient(ellipse at 92% 24%,#e3e9ff 0,transparent 32%),linear-gradient(145deg,#f8fbff,#f0f7f6);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+    .topbar{background:var(--green-dark);color:white}.topinner{max-width:1220px;margin:auto;padding:15px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:21px;font-weight:800;color:white;letter-spacing:-.4px;white-space:nowrap}.brandmark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#a8dfc4;color:var(--green-dark);margin-right:8px;font-weight:900}.toplinks{display:flex;align-items:center;gap:15px}.toplinks a{color:#e3f2ed}.identity{color:#bbd4ca;font-size:13px}.logout{margin:0}.logout button{background:#ffffff1a;color:white;padding:8px 12px}
+    main{max-width:1220px;margin:0 auto;padding:28px 24px 48px;min-height:76vh}.navtabs{display:flex;align-items:center;gap:7px;padding:0 0 18px;border-bottom:1px solid var(--line);margin-bottom:26px;overflow-x:auto}.navtabs a{color:var(--muted);padding:9px 14px;border-radius:9px;font-weight:650;white-space:nowrap}.navtabs a:hover,.navtabs a.active{background:var(--mint);color:var(--green-dark);text-decoration:none}.navtabs .addtab{margin-left:auto;background:var(--green);color:white}.navtabs .addtab:hover{background:#125845;color:white}
+    h1,h2,h3{line-height:1.2;letter-spacing:-.025em}h1{font-size:clamp(26px,3vw,34px);margin:0}h2{font-size:23px}.muted{color:var(--muted)}.eyebrow{text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--green)}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#123c36,#1c705d);color:white;padding:clamp(30px,6vw,68px);border-radius:24px;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff22;border-radius:50%;right:-100px;top:-150px;box-shadow:0 0 0 35px #ffffff0a,0 0 0 75px #ffffff08}.hero h1{max-width:660px;font-size:clamp(34px,5vw,54px);margin:12px 0}.hero p{max-width:650px;color:#dceee8;font-size:17px}.hero .eyebrow{color:#b9e8d2}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+    .btn,button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:11px 18px;background:linear-gradient(135deg,#178e7b,#126879);color:white;font:inherit;font-size:14px;font-weight:750;cursor:pointer;box-shadow:0 8px 18px #147d7226;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,filter .22s}.btn:hover,button:hover{filter:brightness(1.08);text-decoration:none;transform:translateY(-3px);box-shadow:0 13px 24px #147d7238}.btn.light{background:white;color:var(--green-dark);box-shadow:0 7px 18px #001d2b20}.btn.soft{background:var(--mint);color:var(--green-dark)}.btn.danger,button.danger{background:#fbe9e8;color:var(--red);padding:7px 10px}.btn.danger:hover,button.danger:hover{background:#f6d5d4}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:var(--shadow)}.card h3{margin:0 0 8px}.stat{font-size:34px;line-height:1.1;font-weight:800;color:var(--green-dark);margin-top:8px}.statlabel{font-size:13px;color:var(--muted);font-weight:650}.statlink{display:block;color:inherit}.statlink:hover{text-decoration:none;border-color:#acd4c1}
+    .toolbar{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:0 0 20px}.search{display:flex;gap:8px;max-width:520px;flex:1}.search input{min-width:120px}.field{display:grid;gap:6px}label{font-weight:650}input,select{width:100%;padding:11px 12px;border:1px solid #cbd9d1;border-radius:9px;font:inherit;background:white;color:var(--ink)}input:focus,select:focus{outline:3px solid #bee5d1;border-color:var(--green)}form.stack{display:grid;gap:15px;max-width:570px}
+    .flash{padding:12px 15px;border-radius:10px;margin:0 0 14px}.flash.success{background:#e5f5e9;color:#21633d}.flash.error{background:#fce9e8;color:#922d2d}.flash.warning{background:#fff2d9;color:#81500c}.tablewrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}table{border-collapse:collapse;width:100%;min-width:790px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line)}th{background:#f7faf8;color:#71827b;font-size:11px;text-transform:uppercase;letter-spacing:.07em}tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfdfb}.pill{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:750;background:#e6f4eb;color:#26714d;white-space:nowrap}.pill.low{background:#fff0d8;color:var(--amber)}.pill.expired{background:#fbe8e8;color:var(--red)}.actions{display:flex;gap:10px;align-items:center;white-space:nowrap}.actions form{margin:0}.small{font-size:13px}.footer{text-align:center;color:var(--muted);padding:22px;border-top:1px solid var(--line);font-size:13px}.featuregrid{margin-top:18px}.feature-icon{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:20px;margin-bottom:12px}.empty{text-align:center;padding:34px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:760px){.topinner{padding:13px 16px;align-items:flex-start}.toplinks{gap:10px;flex-wrap:wrap;justify-content:flex-end}.identity{display:none}main{padding:22px 16px 36px}.grid{grid-template-columns:1fr}.navtabs{gap:2px}.navtabs a{padding:8px 10px}.navtabs .addtab{margin-left:0}.hero{border-radius:18px}.toolbar{align-items:stretch}.search{max-width:none}}
+    .brandmark{box-shadow:0 0 0 4px #ffffff15;transition:transform .3s}.brand:hover .brandmark{transform:rotate(-9deg) scale(1.08)}
+    .panel{backdrop-filter:blur(12px);background:#ffffffde;box-shadow:0 24px 70px #183c5220}
+    .auth-card{animation:rise-in .65s cubic-bezier(.2,.8,.2,1) both;position:relative;overflow:hidden}
+    .auth-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#23b893,#6596f5,#b184ed);transform:scaleX(0);transform-origin:left;animation:bar-in .75s .2s ease-out forwards}
+    .auth-card h1{font-size:clamp(28px,4vw,36px)}
+    @keyframes rise-in{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes bar-in{to{transform:scaleX(1)}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="topinner">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brandmark">M</span>MediStock</a>
+  <nav class="toplinks" aria-label="Account navigation">
+  {% if session.get('user_email') %}<span class="identity">{{ session.get('user_name') }} · {{ session.get('role')|title }}</span><form class="logout" method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Log out</button></form>
+  {% else %}<a href="{{ url_for('login') }}">Log in</a><a class="btn light" href="{{ url_for('register') }}"><span aria-hidden="true">✦</span>&nbsp; Create account</a>{% endif %}
+  </nav>
+</div></header>
+<main>
+  {% if session.get('user_email') %}<nav class="navtabs" aria-label="Main navigation">
+    <a class="{{ 'active' if request.endpoint == 'dashboard' and view == 'all' else '' }}" href="{{ url_for('dashboard', view='all') }}">Dashboard & inventory</a>
+    <a class="{{ 'active' if request.endpoint == 'dashboard' and view == 'low' else '' }}" href="{{ url_for('dashboard', view='low') }}">Low stock</a>
+    <a class="{{ 'active' if request.endpoint == 'dashboard' and view == 'expired' else '' }}" href="{{ url_for('dashboard', view='expired') }}">Expired</a>
+    <a class="addtab" href="{{ url_for('add_medicine') }}">＋ Add batch</a>
+  </nav>{% endif %}
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="flash {{ category }}" role="status">{{ message }}</div>{% endfor %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">MediStock · Student cloud application demonstration · Use synthetic data only</footer>
+</body></html>

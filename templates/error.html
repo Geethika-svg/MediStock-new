@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}{{ code }}{% endblock %}
+{% block content %}<section class="panel" style="max-width:650px;margin:40px auto"><h1>Error {{ code }}</h1><p>{{ message }}</p><a class="btn" href="{{ url_for('dashboard') if session.get('user_email') else url_for('index') }}">Return</a></section>{% endblock %}

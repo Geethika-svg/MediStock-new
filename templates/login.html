@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block content %}<section class="panel auth-card" style="max-width:560px;margin:30px auto;padding:clamp(24px,5vw,42px)">
+<div class="feature-icon" aria-hidden="true">✧</div><div class="eyebrow">Your inventory workspace</div><h1>Welcome back</h1><p class="muted">Log in to your MediStock account.</p>
+<form class="stack" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<button type="submit">Log in</button></form>
+<p class="small muted">New staff member? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+</section>{% endblock %}

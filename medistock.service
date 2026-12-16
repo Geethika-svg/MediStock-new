@@ -1,0 +1,17 @@
+[Unit]
+Description=MediStock Flask application
+After=network.target
+
+[Service]
+User=medistock
+Group=www-data
+WorkingDirectory=/opt/medistock
+EnvironmentFile=/etc/medistock/medistock.env
+ExecStart=/opt/medistock/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - app:app
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
